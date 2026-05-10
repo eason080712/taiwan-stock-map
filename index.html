@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台股科技產業地圖</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- D3.js v7 -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <!-- 內嵌資料（避免 file:// CORS 限制） -->
+  <script src="data/stocks-data.js"></script>
+  <!-- 週五收盤價（2026-05-08）預載 -->
+  <script src="data/prices-20260508.js"></script>
+</head>
+<body>
+  <div id="app">
+
+    <!-- Navbar -->
+    <nav id="navbar">
+      <div id="logo">🗺️ 台股產業地圖</div>
+
+      <div id="search-box">
+        <span class="search-icon">🔍</span>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="搜尋公司名稱或股號..."
+          autocomplete="off"
+        >
+      </div>
+
+      <div id="update-info">
+        <span id="api-status" class="api-status loading">載入中...</span>
+        <span>更新：<strong id="update-time">--:--:--</strong></span>
+        <button id="refresh-btn">↻ 刷新</button>
+      </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <!-- Populated by JS -->
+    </aside>
+
+    <!-- Main -->
+    <main id="main">
+      <!-- Tabs -->
+      <div id="tabs">
+        <button class="tab-btn active" data-tab="overview">📊 總覽</button>
+        <button class="tab-btn" data-tab="cards">🃏 公司列表</button>
+        <button class="tab-btn" data-tab="relations">🔗 關聯分析</button>
+      </div>
+
+      <!-- Content -->
+      <div id="content">
+        <div class="loading-msg">
+          <div class="spinner"></div>
+          <span>載入產業資料中...</span>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Tooltip -->
+  <div id="tooltip"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
